@@ -1,0 +1,9 @@
+* Test bench for the PTM 65 nm n-MOSFET
+.include 65nm_bulk.pm ; the model card (file name as set up in class)
+M1 d g 0 0 nmos L=65n W=1u ;in gate source body model size
+Vd d 0 0.4
+Vg g 0 0
+.dc Vg 0 1.1 1m ; sweep Vg from 0 to 1.1 V in 1 mV steps
+.param VTH0=300
+.step param VTH0 list 300 491 700
+.end
