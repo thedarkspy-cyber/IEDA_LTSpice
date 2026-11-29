@@ -1,13 +1,9 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-import os
-
-# Set working directory to current script location
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 # 1. Load exported S7.txt file
-df_vtc = pd.read_csv('S7.txt', sep=r'\s+|,|\t', engine='python')
+df_vtc = pd.read_csv('S7.csv', sep=r',')
 df_vtc.columns = ['Vin', 'Vout']
 
 vin = df_vtc['Vin'].to_numpy()
