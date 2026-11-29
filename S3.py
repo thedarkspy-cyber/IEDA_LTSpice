@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 # 1. Load S3 CSV File
 # ------------------------------------------
 file_s3 = "S3.csv"
-data_s3 = pd.read_csv(file_s3, sep=r"\s*,\s*", engine="python")
+data_s3 = pd.read_csv(file_s3, sep=r",")
 
 print("Loaded columns:", data_s3.columns.tolist())
 
