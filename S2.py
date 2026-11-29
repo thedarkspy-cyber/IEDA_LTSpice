@@ -3,7 +3,6 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Change these filenames to your actual exports
 file_50mV = "S2_50mv.csv"
 file_1p1V = "S2_11v.csv"
 
@@ -26,9 +25,8 @@ ID_11 = np.abs(data_1p1V["Id(M1)"].to_numpy())
 ID_50_uA = ID_50 * 1e6
 ID_11_uA = ID_11 * 1e6
 
-# ------------------------------------------
-# 1. Linear-scale transfer plot
-# ------------------------------------------
+
+# Linear-scale transfer plot
 plt.figure(figsize=(8, 5))
 
 plt.plot(VGS_50, ID_50_uA, label=r"$V_{DS} = 50\text{ mV}$")
@@ -43,9 +41,7 @@ plt.tight_layout()
 plt.savefig("S2_linear.png", dpi=300)
 plt.show()
 
-# ------------------------------------------
-# 2. Logarithmic-scale transfer plot
-# ------------------------------------------
+# Logarithmic-scale transfer plot
 plt.figure(figsize=(8, 5))
 
 plt.semilogy(VGS_50, np.maximum(ID_50, 1e-15), label=r"$V_{DS} = 50\text{ mV}$")
@@ -60,9 +56,7 @@ plt.tight_layout()
 plt.savefig("S2_logarithmic.png", dpi=300)
 plt.show()
 
-# ------------------------------------------
-# 3. Extract ION and IOFF
-# ------------------------------------------
+# Extract ION and IOFF
 # ION: ID at VGS = 1.1 V
 # IOFF: ID at VGS = 0 V
 
@@ -78,9 +72,8 @@ print(f"ION at VDS = 1.1 V: {ION_11:.6e} A")
 print(f"IOFF at VDS = 50 mV: {IOFF_50:.6e} A")
 print(f"IOFF at VDS = 1.1 V: {IOFF_11:.6e} A")
 
-# ------------------------------------------
-# 4. Estimate subthreshold slope (SS)
-# ------------------------------------------
+
+# Estimate subthreshold slope (SS)
 # SS = dVGS / d(log10(ID)), reported in mV/decade.
 # This is a numerical estimate over the subthreshold region.
 def estimate_ss(vgs, current):
@@ -109,9 +102,7 @@ SS_11 = estimate_ss(VGS_11, ID_11)
 print(f"Estimated SS at VDS = 50 mV: {SS_50:.2f} mV/dec")
 print(f"Estimated SS at VDS = 1.1 V: {SS_11:.2f} mV/dec")
 
-# ------------------------------------------
-# 5. Extract Threshold Voltage (VTH)
-# ------------------------------------------
+# Extract Threshold Voltage (VTH)
 # Method 1: Maximum gm extrapolation at VDS = 50 mV
 gm_50 = np.gradient(ID_50, VGS_50)
 idx_max = np.argmax(gm_50)
