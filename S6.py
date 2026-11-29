@@ -6,12 +6,12 @@ import matplotlib.pyplot as plt
 # 1. Load Datasets
 # ==========================================
 # TCAD Files (Comma-delimited)
-df_tcad_vg = pd.read_csv('IdVg_0.4_tcad.csv', sep=r'\s*,\s*', engine='python')
-df_tcad_vd = pd.read_csv('IdVd_0.9_tcad.csv', sep=r'\s*,\s*', engine='python')
+df_tcad_vg = pd.read_csv('IdVg_0.4_tcad.csv', sep=r',')
+df_tcad_vd = pd.read_csv('IdVd_0.9_tcad.csv', sep=r',')
 
 # SPICE Files (Handles tab, space, or comma delimiters)
-df_spice_vg = pd.read_csv('S6_VDS_0.4.csv', sep=r'\s+|,|\t', engine='python')
-df_spice_vd = pd.read_csv('S6_VGS_0.9.csv', sep=r'\s+|,|\t', engine='python')
+df_spice_vg = pd.read_csv('S6_VDS_0.4.csv', sep=r',')
+df_spice_vd = pd.read_csv('S6_VGS_0.9.csv', sep=r',')
 
 # Standardize TCAD column names
 df_tcad_vg.columns = ['Vg', 'Id']
